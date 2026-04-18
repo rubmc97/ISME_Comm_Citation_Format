@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<style xmlns="http://purl.org/net/xbiblio/csl" class="in-text" version="1.0" demote-non-dropping-particle="sort-only" default-locale="en-GB" page-range-format="minimal-two">
+  <info>
+    <title>New Hart Rules 2nd Ed Numbered</title>
+    <id>http://www.zotero.org/styles/new-hart-rules-2nd-ed-numbered</id>
+    <link href="http://www.zotero.org/styles/new-hart-rules-2nd-ed-numbered" rel="self"/>
+    <author>
+      <name>Support</name>
+    </author>
+    <category citation-format="numeric"/>
+    <category field="medicine"/>
+    <updated>2024-09-01T00:00:00+00:00</updated>
+    <rights license="http://creativecommons.org/licenses/by-sa/3.0/">This work is licensed under a Creative Commons Attribution-ShareAlike 3.0 License</rights>
+  </info>
+  <macro name="author">
+    <names variable="author">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-last="always"/>
+      <et-al font-style="italic"/>
+      <substitute>
+        <names variable="editor"/>
+        <text variable="title"/>
+      </substitute>
+    </names>
+  </macro>
+  <macro name="editor">
+    <names variable="editor">
+      <name name-as-sort-order="all" sort-separator=" " initialize-with="" delimiter=", " delimiter-precedes-last="always"/>
+      <label form="short" prefix=" (" suffix=")"/>
+    </names>
+  </macro>
+  <macro name="publisher">
+    <group delimiter=": ">
+      <text variable="publisher-place"/>
+      <text variable="publisher"/>
+    </group>
+  </macro>
+  <citation collapse="citation-number">
+    <sort>
+      <key variable="citation-number"/>
+    </sort>
+    <layout prefix="[" suffix="]" delimiter=",">
+      <text variable="citation-number"/>
+    </layout>
+  </citation>
+  <bibliography et-al-min="4" et-al-use-first="3" second-field-align="flush">
+    <layout suffix=".">
+      <text variable="citation-number" suffix=". "/>
+      <text macro="author" suffix=". "/>
+      <choose>
+        <if type="article-journal">
+          <text variable="title" suffix=". "/>
+          <text variable="container-title" form="short" font-style="italic" suffix=" " strip-periods="true"/>
+          <date variable="issued" suffix=";">
+            <date-part name="year"/>
+          </date>
+          <text variable="volume"/>
+          <text variable="page" prefix=":" />
+          <text variable="DOI" prefix=". https://doi.org/"/>
+        </if>
+        <else-if type="book">
+          <text variable="title" font-style="italic" suffix=". "/>
+          <group delimiter=", ">
+            <text macro="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+          </group>
+        </else-if>
+        <else-if type="chapter">
+          <text variable="title" suffix=". "/>
+          <group delimiter=": " suffix=". ">
+            <text term="in" text-case="capitalize-first"/>
+            <group delimiter=". ">
+              <text macro="editor"/>
+              <text variable="container-title" font-style="italic"/>
+            </group>
+          </group>
+          <group delimiter=", ">
+            <text macro="publisher"/>
+            <date variable="issued">
+              <date-part name="year"/>
+            </date>
+            <text variable="page"/>
+          </group>
+        </else-if>
+        <else>
+          <text variable="title" suffix=". "/>
+          <text variable="URL" suffix=" "/>
+          <date variable="accessed" prefix="(" suffix=", date last accessed)">
+            <date-part name="day" suffix=" "/>
+            <date-part name="month" form="long" suffix=" "/>
+            <date-part name="year"/>
+          </date>
+        </else>
+      </choose>
+    </layout>
+  </bibliography>
+</style>
